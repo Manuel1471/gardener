@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 APP_NAME="Gardener.app"
 BUILD_BUNDLE="$ROOT_DIR/target/release/$APP_NAME"
 ICONSET_DIR="$ROOT_DIR/target/release/AppIcon.iconset"
-ICON_PNG="$ROOT_DIR/target/release/AppIcon_1024.png"
+ICON_PNG="$ROOT_DIR/gardener-icon.png"
 
 if [ ! -f "$ROOT_DIR/target/release/gardener" ]; then
     echo "Compilando binario --release..."
@@ -16,7 +16,7 @@ echo "Generando ícono de macOS..."
 rm -rf "$ICONSET_DIR" "$BUILD_BUNDLE"
 mkdir -p "$ICONSET_DIR" "$BUILD_BUNDLE/Contents/MacOS" "$BUILD_BUNDLE/Contents/Resources"
 
-swift -module-cache-path /tmp/gardener-swift-cache "$ROOT_DIR/scripts/make_icon.swift" "$ICON_PNG"
+# Use the committed icon asset.
 
 for sz in 16 32 128 256 512; do
     sips -z "$sz" "$sz" "$ICON_PNG" --out "$ICONSET_DIR/icon_${sz}x${sz}.png" >/dev/null
@@ -49,7 +49,7 @@ for ostype, filename in mapping:
 with open(out_icns, "wb") as f:
     f.write(b"icns" + struct.pack(">I", len(chunks) + 8) + chunks)
 PYEOF
-rm -rf "$ICONSET_DIR" "$ICON_PNG"
+rm -rf "$ICONSET_DIR"
 
 cp "$ROOT_DIR/target/release/gardener" "$BUILD_BUNDLE/Contents/MacOS/gardener"
 chmod +x "$BUILD_BUNDLE/Contents/MacOS/gardener"
