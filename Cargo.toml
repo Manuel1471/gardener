@@ -1,0 +1,17 @@
+[package]
+name = "gardener"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight native Rust desktop app to manage multiple Git accounts and SSH keys"
+
+[dependencies]
+gpui = { version = "0.2.2", features = ["runtime_shaders"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
